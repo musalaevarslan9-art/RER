@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Право на школу – ЛДПР</title>
+    <!-- Премиальные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+               ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ – ЗОЛОТО И СИНЬ
+               ============================================================ */
+        :root {
+            --ldpr-blue: #0A1E3F;
+            --ldpr-dark: #06122B;
+            --ldpr-gold: #D4AF37;
+            --ldpr-gold-light: #F5D76E;
+            --ldpr-gold-glow: rgba(212, 175, 55, 0.4);
+            --ldpr-light: #F8F9FC;
+            --ldpr-white: #FFFFFF;
+            --ldpr-shadow: 0 20px 60px rgba(10, 30, 63, 0.25);
+            --ldpr-radius: 20px;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--ldpr-light);
+            color: #1A1A2E;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+               ШРИФТЫ ДЛЯ ЗАГОЛОВКОВ
+               ============================================================ */
+        .title-serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* ============================================================
+               ЛОГОТИП ЛДПР – ТОЛЬКО ТЕКСТ
+               ============================================================ */
+        .logo-ldpr {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .logo-ldpr span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--ldpr-gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* ============================================================
+               АНИМИРОВАННЫЙ ФОН (ЧАСТИЦЫ)
+               ============================================================ */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* ============================================================
+               ШАПКА
+               ============================================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 30, 63, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 14px 0;
+            z-index: 999;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.4);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+            transition: var(--transition-smooth);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ldpr-gold);
+            transition: width 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--ldpr-gold);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--ldpr-gold);
+            color: var(--ldpr-blue) !important;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            border-bottom: none !important;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            transition: var(--transition-smooth);
+        }
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.6);
+            background: var(--ldpr-gold-light);
+        }
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* ============================================================
+               ГЕРОЙ
+               ============================================================ */
+        #hero {
+            padding: 160px 0 90px;
+            background: linear-gradient(145deg, var(--ldpr-blue) 0%, #0E2852 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--ldpr-gold);
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 60%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            animation: heroGlow 10s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(40px, -30px) scale(1.3); opacity: 0.9; }
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text {
+            flex: 1 1 50%;
+            color: white;
+        }
+        .hero-text h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero-text h1 .gold {
+            color: var(--ldpr-gold);
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+        }
+        .hero-text p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 580px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 16px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+        .btn-gold {
+            background: var(--ldpr-gold);
+            color: var(--ldpr-blue);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+        .btn-gold:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.7);
+            background: var(--ldpr-gold-light);
+        }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-6px);
+            border-color: var(--ldpr-gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .hero-stats .stat-item {
+            text-align: center;
+        }
+        .hero-stats .number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--ldpr-gold);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            line-height: 1;
+        }
+        .hero-stats .label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        .hero-image {
+            flex: 1 1 40%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--ldpr-radius);
+            padding: 30px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(4px);
+            transition: var(--transition-smooth);
+        }
+        .hero-image:hover {
+            border-color: var(--ldpr-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .hero-image .icon-wrapper {
+            font-size: 6rem;
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .hero-image h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--ldpr-gold);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .hero-image p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+        }
+
+        /* ============================================================
+               АНИМАЦИИ ПРИ ПОЯВЛЕНИИ
+               ============================================================ */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+               СЕКЦИИ
+               ============================================================ */
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 14px;
+            color: var(--ldpr-blue);
+        }
+        .section-title .gold {
+            color: var(--ldpr-gold);
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 720px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+               ПРОБЛЕМА
+               ============================================================ */
+        #problem {
+            background: var(--ldpr-white);
+        }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .problem-card {
+            background: var(--ldpr-light);
+            padding: 32px 28px;
+            border-radius: var(--ldpr-radius);
+            border-left: 6px solid var(--ldpr-gold);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(10, 30, 63, 0.12);
+        }
+        .problem-card .stat {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--ldpr-gold);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ============================================================
+               ПРАВА
+               ============================================================ */
+        #rights {
+            background: var(--ldpr-light);
+        }
+        .rights-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .right-item {
+            background: var(--ldpr-white);
+            padding: 30px;
+            border-radius: var(--ldpr-radius);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+        .right-item:hover {
+            border-color: var(--ldpr-gold);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(10, 30, 63, 0.08);
+        }
+        .right-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--ldpr-blue);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+        .right-item a {
+            color: var(--ldpr-blue);
+            font-weight: 500;
+            text-decoration: underline;
+            word-break: break-all;
+            transition: color 0.2s;
+        }
+        .right-item a:hover {
+            color: var(--ldpr-gold);
+        }
+
+        /* ============================================================
+               ОБРАЗЦЫ
+               ============================================================ */
+        #samples {
+            background: var(--ldpr-white);
+        }
+        .sample-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .sample-card {
+            background: var(--ldpr-light);
+            border-radius: var(--ldpr-radius);
+            padding: 32px 24px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .sample-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .sample-card:hover::before {
+            opacity: 1;
+        }
+        .sample-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--ldpr-gold);
+            box-shadow: 0 20px 50px rgba(10, 30, 63, 0.10);
+        }
+        .sample-card .icon {
+            font-size: 3.6rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .sample-card .btn-small {
+            margin-top: 16px;
+            background: var(--ldpr-blue);
+            color: white;
+            padding: 10px 28px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .sample-card .btn-small:hover {
+            background: var(--ldpr-gold);
+            color: var(--ldpr-blue);
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+               КАРТА (ЯНДЕКС)
+               ============================================================ */
+        #map-section {
+            background: var(--ldpr-light);
+        }
+        #map {
+            height: 520px;
+            border-radius: var(--ldpr-radius);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+            border: 2px solid white;
+            z-index: 1;
+        }
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .legend-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .dot-red { background: #E74C3C; }
+        .dot-orange { background: #F39C12; }
+        .dot-green { background: #2ECC71; }
+        .dot-gold { background: #D4AF37; }
+
+        /* ============================================================
+               БОТ
+               ============================================================ */
+        #bot-section {
+            background: linear-gradient(145deg, var(--ldpr-blue), var(--ldpr-dark));
+            color: white;
+        }
+        .bot-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+        }
+        .bot-info {
+            flex: 1 1 40%;
+        }
+        .bot-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+        }
+        .bot-info ul {
+            list-style: none;
+            margin: 24px 0;
+            line-height: 2.4;
+        }
+        .bot-info ul li::before {
+            content: '✦ ';
+            color: var(--ldpr-gold);
+        }
+        .bot-sim {
+            flex: 1 1 50%;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid rgba(212,175,55,0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .chat-window {
+            background: var(--ldpr-white);
+            border-radius: 16px;
+            height: 360px;
+            overflow-y: auto;
+            padding: 18px;
+            color: #1A1A2E;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+            scroll-behavior: smooth;
+        }
+        .chat-msg {
+            max-width: 80%;
+            padding: 14px 20px;
+            border-radius: 18px;
+            line-height: 1.4;
+            animation: fadeInUp 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: var(--ldpr-gold);
+            color: var(--ldpr-blue);
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: #E9ECEF;
+            color: #1A1A2E;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-input {
+            display: flex;
+            gap: 12px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 40px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: var(--transition-smooth);
+        }
+        .chat-input input:focus {
+            background: white;
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.3);
+        }
+        .chat-input button {
+            background: var(--ldpr-gold);
+            border: none;
+            padding: 0 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: var(--ldpr-blue);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 1rem;
+        }
+        .chat-input button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(212,175,55,0.4);
+        }
+
+        /* ============================================================
+               ГОРЯЧАЯ ЛИНИЯ
+               ============================================================ */
+        #hotline {
+            background: var(--ldpr-white);
+        }
+        .hotline-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .hotline-info {
+            flex: 1 1 40%;
+        }
+        .hotline-info .phone {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--ldpr-blue);
+            font-family: 'Playfair Display', serif;
+        }
+        .hotline-info .phone span {
+            color: var(--ldpr-gold);
+        }
+        .hotline-info .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .hotline-info .social-icons a {
+            display: inline-block;
+            background: var(--ldpr-blue);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 56px;
+            font-size: 1.5rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .hotline-info .social-icons a:hover {
+            transform: translateY(-8px) rotate(4deg);
+            background: var(--ldpr-gold);
+            color: var(--ldpr-blue);
+        }
+        .hotline-form {
+            flex: 1 1 50%;
+            background: var(--ldpr-light);
+            padding: 40px;
+            border-radius: var(--ldpr-radius);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.04);
+        }
+        .hotline-form input,
+        .hotline-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #DDD;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            background: white;
+        }
+        .hotline-form input:focus,
+        .hotline-form textarea:focus {
+            border-color: var(--ldpr-gold);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+            outline: none;
+        }
+        .hotline-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .hotline-form .btn-gold {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ============================================================
+               ПОДВАЛ
+               ============================================================ */
+        footer {
+            background: var(--ldpr-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 50px 0 40px;
+            text-align: center;
+            border-top: 2px solid rgba(212,175,55,0.1);
+        }
+        footer .gold {
+            color: var(--ldpr-gold);
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        footer .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            font-weight: 400;
+        }
+        footer .footer-links a:hover {
+            color: var(--ldpr-gold);
+        }
+
+        /* ============================================================
+               МОДАЛКА
+               ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            max-width: 540px;
+            width: 90%;
+            padding: 44px;
+            border-radius: var(--ldpr-radius);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+            position: relative;
+            animation: slideUp 0.5s ease;
+            border-top: 6px solid var(--ldpr-gold);
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition-smooth);
+            background: none;
+            border: none;
+        }
+        .modal-close:hover {
+            color: #E74C3C;
+            transform: rotate(90deg);
+        }
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: var(--ldpr-blue);
+        }
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #DDD;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+        .modal input:focus, .modal textarea:focus {
+            border-color: var(--ldpr-gold);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
+            outline: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(60px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+               АДАПТИВ
+               ============================================================ */
+        @media (max-width: 992px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero-stats .number { font-size: 2.2rem; }
+        }
+        @media (max-width: 768px) {
+            header { padding: 10px 0; }
+            .header-inner { flex-direction: column; gap: 8px; }
+            nav ul { justify-content: center; gap: 12px; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .hero-grid { flex-direction: column-reverse; text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; gap: 30px; }
+            .section-title { font-size: 1.9rem; }
+            .bot-wrapper { flex-direction: column; }
+            .hotline-grid { flex-direction: column; }
+            .hotline-info .phone { font-size: 2rem; }
+            #map { height: 320px; }
+            .modal { padding: 28px; }
+        }
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 1.8rem; }
+            .sample-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     ЧАСТИЦЫ ФОН
+     ============================================================ -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ============================================================
+     ШАПКА
+     ============================================================ -->
+<header>
+    <div class="container header-inner">
+        <a href="#hero" class="logo-ldpr">
+            <span>ЛДПР</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#problem">Проблема</a></li>
+                <li><a href="#rights">Права</a></li>
+                <li><a href="#samples">Образцы</a></li>
+                <li><a href="#map-section">Карта</a></li>
+                <li><a href="#bot-section">Бот</a></li>
+                <li><a href="#hotline">Горячая линия</a></li>
+                <li><a href="#" class="nav-cta" id="openModalBtn">Подать жалобу</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ============================================================
+     ГЕРОЙ
+     ============================================================ -->
+<section id="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1 class="title-serif">НЕ ДАДИМ <span class="gold">ВЫДАВЛИВАТЬ</span><br>ДЕТЕЙ ИЗ ШКОЛ!</h1>
+            <p>Каждый девятиклассник имеет право на 10‑й класс – это гарантирует <strong>Конституция РФ</strong>. Мы боремся с незаконными отказами.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-gold" id="heroModalBtn">📩 Подать жалобу</a>
+                <a href="#problem" class="btn btn-outline">Узнать больше</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="number" data-target="15200">0</span>
+                    <span class="label">обращений</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-target="9">0</span>
+                    <span class="label">регионов с нарушениями</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-target="70">0</span>
+                    <span class="label">% ушли в колледжи</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <span class="icon-wrapper">📚</span>
+            <h3>Право на образование</h3>
+            <p>Защитим будущее наших детей вместе</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ПРОБЛЕМА
+     ============================================================ -->
+<section id="problem">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Масштаб <span class="gold">проблемы</span></h2>
+        <p class="section-subtitle animate-on-scroll">Школы массово отказывают детям в зачислении в 10‑й класс – это незаконно.</p>
+        <div class="problem-grid">
+            <div class="problem-card animate-on-scroll">
+                <span class="stat">63%</span>
+                <h3>Ушли в колледжи в 2025</h3>
+                <p>Рекордный показатель. В 2026 прогнозируется до 70%.</p>
+            </div>
+            <div class="problem-card animate-on-scroll">
+                <span class="stat">1 тройка</span>
+                <h3>Стала приговором</h3>
+                <p>Школы отказывают даже при одной тройке в аттестате.</p>
+            </div>
+            <div class="problem-card animate-on-scroll">
+                <span class="stat">9 регионов</span>
+                <h3>Нарушения зафиксированы</h3>
+                <p>Генпрокуратура выявила незаконные отказы.</p>
+            </div>
+            <div class="problem-card animate-on-scroll">
+                <span class="stat">200 тыс. ₽</span>
+                <h3>Стоимость платного колледжа</h3>
+                <p>Семейный бюджет не выдерживает.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ПРАВА
+     ============================================================ -->
+<section id="rights">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Ваши <span class="gold">права</span></h2>
+        <p class="section-subtitle animate-on-scroll">Закон на стороне школьников. Вот что гарантирует государство.</p>
+        <div class="rights-list">
+            <div class="right-item animate-on-scroll">
+                <h4>📜 Конституция РФ, ст. 43</h4>
+                <p>Каждый имеет право на образование. Общедоступность и бесплатность среднего общего образования гарантируется.</p>
+                <a href="http://www.consultant.ru/document/cons_doc_LAW_2875/" target="_blank">Читать на КонсультантПлюс →</a>
+            </div>
+            <div class="right-item animate-on-scroll">
+                <h4>⚖️ ФЗ «Об образовании» №273-ФЗ</h4>
+                <p>Запрещает отказ в зачислении при наличии аттестата об основном общем образовании.</p>
+                <a href="http://www.consultant.ru/document/cons_doc_LAW_140174/" target="_blank">Читать закон →</a>
+            </div>
+            <div class="right-item animate-on-scroll">
+                <h4>🏛️ Постановление КС РФ №39-П (2020)</h4>
+                <p>Школы обязаны предоставлять универсальный класс, даже если есть профильные.</p>
+                <a href="https://www.garant.ru/products/ipo/prime/doc/74440756/" target="_blank">Ознакомиться на ГАРАНТ →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ОБРАЗЦЫ
+     ============================================================ -->
+<section id="samples">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Образцы <span class="gold">заявлений</span></h2>
+        <p class="section-subtitle animate-on-scroll">Скачайте готовые шаблоны и направьте их в прокуратуру или Рособрнадзор.</p>
+        <div class="sample-grid">
+            <div class="sample-card animate-on-scroll">
+                <span class="icon">📄</span>
+                <h4>В прокуратуру</h4>
+                <p>Шаблон жалобы на незаконный отказ.</p>
+                <button class="btn-small" onclick="alert('Скачивание образца в прокуратуру (демо)')">Скачать .docx</button>
+            </div>
+            <div class="sample-card animate-on-scroll">
+                <span class="icon">📧</span>
+                <h4>В Рособрнадзор</h4>
+                <p>Жалоба на нарушение порядка приёма.</p>
+                <button class="btn-small" onclick="alert('Скачивание образца в Рособрнадзор (демо)')">Скачать .pdf</button>
+            </div>
+            <div class="sample-card animate-on-scroll">
+                <span class="icon">📝</span>
+                <h4>Заявление директору</h4>
+                <p>Требование о предоставлении места в универсальном классе.</p>
+                <button class="btn-small" onclick="alert('Скачивание заявления директору (демо)')">Скачать .doc</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     КАРТА (ЯНДЕКС)
+     ============================================================ -->
+<section id="map-section">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Карта <span class="gold">нарушений</span></h2>
+        <p class="section-subtitle animate-on-scroll">Школы, где зафиксированы незаконные отказы. Маркеры обновляются по данным прокуратуры.</p>
+        <div id="map" class="animate-on-scroll"></div>
+        <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot dot-red"></span> Нарушение подтверждено</span>
+            <span class="legend-item"><span class="legend-dot dot-orange"></span> Проверка идёт</span>
+            <span class="legend-item"><span class="legend-dot dot-green"></span> Нарушение устранено</span>
+            <span class="legend-item"><span class="legend-dot dot-gold"></span> Новые регионы РФ</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     БОТ
+     ============================================================ -->
+<section id="bot-section">
+    <div class="container bot-wrapper">
+        <div class="bot-info animate-on-scroll">
+            <h2 class="title-serif">🤖 Бот «Право на школу»</h2>
+            <p>Напишите в Telegram-боте <strong>@PravoNaShkoluBot</strong> – он автоматически сгенерирует жалобу в прокуратуру по вашему случаю.</p>
+            <ul>
+                <li>Шаг 1: Укажите город, школу, причину отказа</li>
+                <li>Шаг 2: Бот формирует официальное заявление</li>
+                <li>Шаг 3: Отправьте в прокуратуру или скачайте PDF</li>
+            </ul>
+            <a href="#" class="btn btn-gold" style="display:inline-block; background:#D4AF37; color:#0A1E3F;">Перейти в бот</a>
+        </div>
+        <div class="bot-sim animate-on-scroll">
+            <div class="chat-window" id="chatWindow">
+                <div class="chat-msg bot">Здравствуйте! Я бот «Право на школу». Напишите свой случай, и я помогу составить жалобу.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Опишите ситуацию...">
+                <button id="sendChat">Отправить</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ГОРЯЧАЯ ЛИНИЯ
+     ============================================================ -->
+<section id="hotline">
+    <div class="container hotline-grid">
+        <div class="hotline-info animate-on-scroll">
+            <h2 class="section-title" style="text-align:left; margin-bottom:10px;">📞 Горячая линия</h2>
+            <p style="font-size:1.1rem; color:#444;">Круглосуточная консультация для родителей и школьников.</p>
+            <div class="phone"><span>8-800</span>-XXX-XX-XX</div>
+            <p style="margin:16px 0; color:#555;">Звонок по России бесплатный. Работаем ежедневно с 8:00 до 22:00.</p>
+            <div class="social-icons">
+                <a href="#" title="VK">🔵</a>
+                <a href="#" title="Telegram">📱</a>
+                <a href="#" title="OK">🔴</a>
+            </div>
+        </div>
+        <div class="hotline-form animate-on-scroll">
+            <h3 style="margin-bottom:18px; font-family:'Playfair Display',serif; color:var(--ldpr-blue);">Обратная связь</h3>
+            <form id="hotlineForm" onsubmit="alert('Ваше сообщение отправлено (демо)'); return false;">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Email или телефон" required>
+                <textarea placeholder="Опишите вашу проблему..."></textarea>
+                <button type="submit" class="btn btn-gold" style="width:100%;">Отправить</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ПОДВАЛ
+     ============================================================ -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#hero">Главная</a>
+            <a href="#problem">Проблема</a>
+            <a href="#rights">Права</a>
+            <a href="#samples">Образцы</a>
+            <a href="#map-section">Карта</a>
+            <a href="#bot-section">Бот</a>
+            <a href="#hotline">Горячая линия</a>
+        </div>
+        <p>© 2026 <span class="gold">ЛДПР</span> – Стажёрская инициатива «Право на школу». Все права защищены.</p>
+        <p style="margin-top:6px; font-size:0.85rem;">При использовании материалов ссылка на сайт обязательна.</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     МОДАЛКА
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <button class="modal-close" id="modalCloseBtn">✕</button>
+        <h3>📩 Подать жалобу</h3>
+        <form onsubmit="alert('Ваша жалоба отправлена (демо)'); document.getElementById('modalOverlay').classList.remove('active'); return false;">
+            <input type="text" placeholder="Ваше полное имя" required>
+            <input type="text" placeholder="Регион, город" required>
+            <input type="text" placeholder="Школа (номер, название)" required>
+            <textarea placeholder="Опишите ситуацию отказа в 10-й класс..." rows="4" required></textarea>
+            <button type="submit" class="btn btn-gold" style="width:100%;">Отправить жалобу</button>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================================
+     ПОДКЛЮЧАЕМ ЯНДЕКС КАРТЫ
+     ============================================================ -->
+<!-- Вставьте ваш API-ключ вместо "ВАШ_КЛЮЧ" -->
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ВАШ_КЛЮЧ&lang=ru_RU" type="text/javascript"></script>
+
+<!-- ============================================================
+     ОСНОВНЫЕ СКРИПТЫ
+     ============================================================ -->
+<script>
+    (function() {
+        "use strict";
+
+        // ------- ЧАСТИЦЫ -------
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > width) this.speedX *= -1;
+                if (this.y < 0 || this.y > height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ------- АНИМАЦИЯ ПРИ СКРОЛЛЕ -------
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        animateElements.forEach(el => observer.observe(el));
+
+        // ------- СЧЁТЧИКИ -------
+        const counters = document.querySelectorAll('.number[data-target]');
+        let countersAnimated = false;
+
+        function animateCounters() {
+            if (countersAnimated) return;
+            countersAnimated = true;
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    counter.textContent = current + (target > 100 ? '+' : '');
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + (target > 100 ? '+' : '');
+                    }
+                }
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.3 });
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) heroObserver.observe(heroStats);
+
+        // ------- ЯНДЕКС КАРТЫ -------
+        ymaps.ready(function() {
+            var map = new ymaps.Map('map', {
+                center: [60.0, 90.0],
+                zoom: 3,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            // Маркеры нарушений
+            var violations = [
+                { name: 'Москва', coords: [55.7558, 37.6173], status: 'red' },
+                { name: 'Иваново', coords: [57.0, 40.97], status: 'red' },
+                { name: 'Красноярск', coords: [56.01, 92.87], status: 'red' },
+                { name: 'Улан-Удэ (Бурятия)', coords: [51.83, 107.61], status: 'orange' },
+                { name: 'Казань (Татарстан)', coords: [55.79, 49.12], status: 'orange' },
+                { name: 'Воронеж', coords: [51.66, 39.20], status: 'green' },
+                { name: 'Иркутск', coords: [52.29, 104.30], status: 'red' },
+                { name: 'Брянск', coords: [53.24, 34.37], status: 'orange' },
+                { name: 'Пенза', coords: [53.20, 45.00], status: 'red' },
+                // Новые регионы
+                { name: '⭐ ДНР (Донецк)', coords: [48.0159, 37.8028], status: 'gold' },
+                { name: '⭐ ЛНР (Луганск)', coords: [48.5740, 39.3078], status: 'gold' },
+                { name: '⭐ Запорожье', coords: [47.8388, 35.1396], status: 'gold' },
+                { name: '⭐ Херсон', coords: [46.6354, 32.6169], status: 'gold' },
+                { name: '⭐ Крым (Симферополь)', coords: [44.9484, 34.1000], status: 'gold' },
+                { name: '⭐ Севастополь', coords: [44.6166, 33.5254], status: 'gold' }
+            ];
+
+            var colorMap = {
+                red: '#E74C3C',
+                orange: '#F39C12',
+                green: '#2ECC71',
+                gold: '#D4AF37'
+            };
+
+            violations.forEach(function(v) {
+                var placemark = new ymaps.Placemark(
+                    v.coords,
+                    { balloonContent: '<b>' + v.name + '</b><br>Статус: ' + (v.status === 'red' ? '✅ Нарушение подтверждено' : v.status === 'orange' ? '⏳ Проверка' : v.status === 'green' ? '✅ Устранено' : '⭐ Новый регион РФ') },
+                    {
+                        preset: 'islands#circleIcon',
+                        iconColor: colorMap[v.status],
+                        iconContent: v.status === 'gold' ? '⭐' : ''
+                    }
+                );
+                map.geoObjects.add(placemark);
+            });
+        });
+
+        // ------- СИМУЛЯТОР БОТА -------
+        const chatWindow = document.getElementById('chatWindow');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendChat');
+
+        function addMessage(text, sender) {
+            const msg = document.createElement('div');
+            msg.className = `chat-msg ${sender}`;
+            msg.textContent = text;
+            chatWindow.appendChild(msg);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function botReplyWithTyping() {
+            const msgs = [
+                '✅ Ваше обращение принято. Формирую жалобу...',
+                '📄 Жалоба в прокуратуру сгенерирована. Скачайте PDF или отправьте прямо сейчас.'
+            ];
+            let idx = 0;
+            function typeNext() {
+                if (idx < msgs.length) {
+                    addMessage(msgs[idx], 'bot');
+                    idx++;
+                    setTimeout(typeNext, 1000);
+                }
+            }
+            typeNext();
+        }
+
+        sendBtn.addEventListener('click', function() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+            setTimeout(botReplyWithTyping, 600);
+        });
+
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+
+        // ------- МОДАЛЬНОЕ ОКНО -------
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModalBtns = document.querySelectorAll('#openModalBtn, #heroModalBtn');
+        const closeModalBtn = document.getElementById('modalCloseBtn');
+
+        openModalBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modalOverlay.classList.add('active');
+            });
+        });
+
+        closeModalBtn.addEventListener('click', function() {
+            modalOverlay.classList.remove('active');
+        });
+
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+        });
+
+        // ------- ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ -------
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ------- ПОДСВЕТКА АКТИВНОГО ПУНКТА МЕНЮ -------
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a:not(.nav-cta)');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 150;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.style.borderBottom = '2px solid transparent';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.borderBottom = '2px solid #D4AF37';
+                }
+            });
+        });
+
+        console.log('✅ Сайт «Право на школу» загружен!');
+    })();
+</script>
+</body>
+</html>
